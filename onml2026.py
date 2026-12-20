@@ -1,13 +1,16 @@
+import os
+
+
 def main():
     e = 0.02  # calcule de l'erreur à 10*e
 
-    L = float(input("Donnez la valeur de L : "))
-    I = float(input("Donnez la valeur de I : "))
-    deltatL = float(input("Donnez la valeur de deltatL : "))
+    # يقرأ القيم من متغيرات البيئة إن وُجدت، وإلا يستخدم قيماً افتراضية
+    L = float(os.getenv("L", "1.0"))
+    I = float(os.getenv("I", "2.0"))
+    deltatL = float(os.getenv("deltatL", "0.1"))
 
     E = I - deltatL - L + e / 2
 
-    # قيم مبدئية للمتغيرات الناقصة من الصورة حتى لا يتوقف الجدول
     Ec = None
     EMT = None
     obs = ""
